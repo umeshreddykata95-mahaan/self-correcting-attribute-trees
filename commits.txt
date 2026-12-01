@@ -1,0 +1,37 @@
+commit 2158e12b312a49a5030ddc016703697f3d32caff
+Author: kata umesh reddy <umeshreddykata95@gmail.com>
+Date:   Sat Oct 24 20:56:56 2026 +0530
+
+    Make TAP device configurable (cuda / mps / cpu)
+    
+    Select the device with the TAP_DEVICE environment variable, otherwise
+    prefer cuda, then mps, then cpu. The per-epoch cache release and memory
+    print now work for any device instead of assuming MPS.
+    
+    Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+ trainers/TAP.py | 37 +++++++++++++++++++++++++++++++++----
+ 1 file changed, 33 insertions(+), 4 deletions(-)
+
+commit 2ac5827ffc5f38b8f252ef5bae9337b67210b314
+Author: kata umesh reddy <umeshreddykata95@gmail.com>
+Date:   Sat Oct 24 20:48:05 2026 +0530
+
+    Run TAP on MPS and use cleaned OxfordPets attribute tree
+    
+    - trainers/TAP.py: replace hard-coded .cuda() with a DEVICE (mps) constant
+      and set the trainer device in build_model
+    - trainers/TAP.py: checkpoint the CLIP text transformer when gradients are
+      enabled; the text-training phase otherwise exceeds the 20 GiB MPS limit
+    - trainers/TAP.py: gc.collect()/empty_cache() and a memory print at the
+      start of each epoch
+    - descriptions/OxfordPets: filter the tree to the 367 descriptions kept
+      by Dp.csv/keep_p.npy (with the highest-margin rescue per empty group)
+    
+    Oxford Pets base, seed 1, 50+10 epochs: 95.7% test accuracy.
+    
+    Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+ descriptions/OxfordPets/descriptions_bag.json | 420 +++++---------------------
+ trainers/TAP.py                               |  27 +-
+ 2 files changed, 88 insertions(+), 359 deletions(-)

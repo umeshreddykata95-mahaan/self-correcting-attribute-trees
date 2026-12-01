@@ -1,0 +1,377 @@
+/Users/kataumeshreddy/TAP/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Setting fixed seed: 1
+***************
+** Arguments **
+***************
+backbone: 
+config_file: configs/trainers/TAP/TAP.yaml
+dataset_config_file: configs/datasets/oxford_pets.yaml
+eval_only: True
+head: 
+load_epoch: 60
+model_dir: output/pets_run_651
+no_train: False
+opts: ['OPTIM.VISION_MAX_EPOCH', '50', 'OPTIM.TEXT_MAX_EPOCH', '10', 'OPTIM.NAME', 'adamw', 'OPTIM.VISION_LR', '0.004', 'OPTIM.TEXT_LR', '0.004', 'DATASET.NUM_SHOTS', '16', 'DATASET.SUBSAMPLE_CLASSES', 'base', 'DATALOADER.TRAIN_X.BATCH_SIZE', '32', 'MODEL.TAP.U3', '1.5', 'MODEL.TAP.MAX_LEN_QUANTILE', '1.0', 'TEST.PER_CLASS_RESULT', 'True']
+output_dir: output/eval_651
+resume: 
+root: /Users/kataumeshreddy/TAP/data
+seed: 1
+source_domains: None
+target_domains: None
+trainer: TAP
+transforms: None
+************
+** Config **
+************
+DATALOADER:
+  K_TRANSFORMS: 1
+  NUM_WORKERS: 8
+  RETURN_IMG0: False
+  TEST:
+    BATCH_SIZE: 100
+    SAMPLER: SequentialSampler
+  TRAIN_U:
+    BATCH_SIZE: 32
+    N_DOMAIN: 0
+    N_INS: 16
+    SAME_AS_X: True
+    SAMPLER: RandomSampler
+  TRAIN_X:
+    BATCH_SIZE: 32
+    N_DOMAIN: 0
+    N_INS: 16
+    SAMPLER: RandomSampler
+DATASET:
+  ALL_AS_UNLABELED: False
+  CIFAR_C_LEVEL: 1
+  CIFAR_C_TYPE: 
+  NAME: OxfordPets
+  NUM_LABELED: -1
+  NUM_SHOTS: 16
+  ROOT: /Users/kataumeshreddy/TAP/data
+  SOURCE_DOMAINS: ()
+  STL10_FOLD: -1
+  SUBSAMPLE_CLASSES: base
+  TARGET_DOMAINS: ()
+  VAL_PERCENT: 0.1
+INPUT:
+  COLORJITTER_B: 0.4
+  COLORJITTER_C: 0.4
+  COLORJITTER_H: 0.1
+  COLORJITTER_S: 0.4
+  CROP_PADDING: 4
+  CUTOUT_LEN: 16
+  CUTOUT_N: 1
+  GB_K: 21
+  GB_P: 0.5
+  GN_MEAN: 0.0
+  GN_STD: 0.15
+  INTERPOLATION: bicubic
+  NO_TRANSFORM: False
+  PIXEL_MEAN: [0.48145466, 0.4578275, 0.40821073]
+  PIXEL_STD: [0.26862954, 0.26130258, 0.27577711]
+  RANDAUGMENT_M: 10
+  RANDAUGMENT_N: 2
+  RGS_P: 0.2
+  RRCROP_SCALE: (0.08, 1.0)
+  SIZE: (224, 224)
+  TRANSFORMS: ('random_resized_crop', 'random_flip', 'normalize')
+MODEL:
+  BACKBONE:
+    NAME: ViT-B/16
+    PRETRAINED: True
+  HEAD:
+    ACTIVATION: relu
+    BN: True
+    DROPOUT: 0.0
+    HIDDEN_LAYERS: ()
+    NAME: 
+  INIT_WEIGHTS: 
+  TAP:
+    ALPHA: 0.4
+    DEEP: True
+    DROPOUT: 0.0
+    GPA_MEAN: 0.9
+    GPA_STD: 0.2
+    MAX_LEN_QUANTILE: 1.0
+    POOLING:
+      NORM: normto1
+    STARTING_PHASE: train_vision
+    T2V_ALTERNATING_EPOCHS: 1
+    U1: 10.0
+    U2: 2.5
+    U3: 1.5
+    V2T_ALTERNATING_EPOCHS: 5
+OPTIM:
+  ADAM_BETA1: 0.9
+  ADAM_BETA2: 0.999
+  BASE_LR_MULT: 0.1
+  GAMMA: 0.1
+  LR: 0.0003
+  LR_SCHEDULER: cosine
+  MAX_EPOCH: 60
+  MOMENTUM: 0.9
+  NAME: adamw
+  NEW_LAYERS: ()
+  RMSPROP_ALPHA: 0.99
+  SGD_DAMPNING: 0
+  SGD_NESTEROV: False
+  STAGED_LR: False
+  STEPSIZE: (-1,)
+  TEXT_LR: 0.004
+  TEXT_MAX_EPOCH: 10
+  VISION_LR: 0.004
+  VISION_MAX_EPOCH: 50
+  WARMUP_CONS_LR: 1e-05
+  WARMUP_EPOCH: 1
+  WARMUP_MIN_LR: 1e-05
+  WARMUP_RECOUNT: True
+  WARMUP_TYPE: constant
+  WEIGHT_DECAY: 0.0005
+OUTPUT_DIR: output/eval_651
+RESUME: 
+SEED: 1
+TEST:
+  COMPUTE_CMAT: False
+  EVALUATOR: Classification
+  FINAL_MODEL: last_step
+  NO_TEST: False
+  PER_CLASS_RESULT: True
+  SPLIT: test
+TEXT_OPTIM:
+  ADAM_BETA1: 0.9
+  ADAM_BETA2: 0.999
+  BASE_LR_MULT: 0.1
+  GAMMA: 0.1
+  LR: 0.004
+  LR_SCHEDULER: cosine
+  MAX_EPOCH: 10
+  MOMENTUM: 0.9
+  NAME: adamw
+  NEW_LAYERS: ()
+  RMSPROP_ALPHA: 0.99
+  SGD_DAMPNING: 0
+  SGD_NESTEROV: False
+  STAGED_LR: False
+  STEPSIZE: (-1,)
+  TEXT_LR: 0.004
+  TEXT_MAX_EPOCH: 10
+  VISION_LR: 0.004
+  VISION_MAX_EPOCH: 50
+  WARMUP_CONS_LR: 1e-05
+  WARMUP_EPOCH: 1
+  WARMUP_MIN_LR: 1e-05
+  WARMUP_RECOUNT: True
+  WARMUP_TYPE: constant
+  WEIGHT_DECAY: 0.0005
+TRAIN:
+  CHECKPOINT_FREQ: 0
+  COUNT_ITER: train_x
+  PRINT_FREQ: 5
+TRAINER:
+  CDAC:
+    CLASS_LR_MULTI: 10
+    P_THRESH: 0.95
+    RAMPUP_COEF: 30
+    RAMPUP_ITRS: 1000
+    STRONG_TRANSFORMS: ()
+    TOPK_MATCH: 5
+  CROSSGRAD:
+    ALPHA_D: 0.5
+    ALPHA_F: 0.5
+    EPS_D: 1.0
+    EPS_F: 1.0
+  DAEL:
+    CONF_THRE: 0.95
+    STRONG_TRANSFORMS: ()
+    WEIGHT_U: 0.5
+  DAELDG:
+    CONF_THRE: 0.95
+    STRONG_TRANSFORMS: ()
+    WEIGHT_U: 0.5
+  DDAIG:
+    ALPHA: 0.5
+    CLAMP: False
+    CLAMP_MAX: 1.0
+    CLAMP_MIN: -1.0
+    G_ARCH: 
+    LMDA: 0.3
+    WARMUP: 0
+  DOMAINMIX:
+    ALPHA: 1.0
+    BETA: 1.0
+    TYPE: crossdomain
+  ENTMIN:
+    LMDA: 0.001
+  FIXMATCH:
+    CONF_THRE: 0.95
+    STRONG_TRANSFORMS: ()
+    WEIGHT_U: 1.0
+  M3SDA:
+    LMDA: 0.5
+    N_STEP_F: 4
+  MCD:
+    N_STEP_F: 4
+  MEANTEACHER:
+    EMA_ALPHA: 0.999
+    RAMPUP: 5
+    WEIGHT_U: 1.0
+  MIXMATCH:
+    MIXUP_BETA: 0.75
+    RAMPUP: 20000
+    TEMP: 2.0
+    WEIGHT_U: 100.0
+  MME:
+    LMDA: 0.1
+  NAME: TAP
+  SE:
+    CONF_THRE: 0.95
+    EMA_ALPHA: 0.999
+    RAMPUP: 300
+  TAP:
+    PREC: fp32
+USE_CUDA: True
+VERBOSE: True
+VERSION: 1
+VISION_OPTIM:
+  ADAM_BETA1: 0.9
+  ADAM_BETA2: 0.999
+  BASE_LR_MULT: 0.1
+  GAMMA: 0.1
+  LR: 0.004
+  LR_SCHEDULER: cosine
+  MAX_EPOCH: 50
+  MOMENTUM: 0.9
+  NAME: adamw
+  NEW_LAYERS: ()
+  RMSPROP_ALPHA: 0.99
+  SGD_DAMPNING: 0
+  SGD_NESTEROV: False
+  STAGED_LR: False
+  STEPSIZE: (-1,)
+  TEXT_LR: 0.004
+  TEXT_MAX_EPOCH: 10
+  VISION_LR: 0.004
+  VISION_MAX_EPOCH: 50
+  WARMUP_CONS_LR: 1e-05
+  WARMUP_EPOCH: 1
+  WARMUP_MIN_LR: 1e-05
+  WARMUP_RECOUNT: True
+  WARMUP_TYPE: constant
+  WEIGHT_DECAY: 0.0005
+Collecting env info ...
+** System info **
+PyTorch version: 2.8.0
+Is debug build: False
+CUDA used to build PyTorch: None
+ROCM used to build PyTorch: N/A
+
+OS: macOS 27.2 (arm64)
+GCC version: Could not collect
+Clang version: 21.0.0 (clang-2100.3.34.2)
+CMake version: Could not collect
+Libc version: N/A
+
+Python version: 3.9.6 (default, Aug 25 2026, 21:26:21)  [Clang 21.0.0 (clang-2100.3.34.2)] (64-bit runtime)
+Python platform: macOS-27.2-arm64-arm-64bit
+Is CUDA available: False
+CUDA runtime version: No CUDA
+CUDA_MODULE_LOADING set to: N/A
+GPU models and configuration: No CUDA
+Nvidia driver version: No CUDA
+cuDNN version: No CUDA
+HIP runtime version: N/A
+MIOpen runtime version: N/A
+Is XNNPACK available: True
+
+CPU:
+Apple M2
+
+Versions of relevant libraries:
+[pip3] numpy==2.0.2
+[pip3] open_clip_torch==3.3.0
+[pip3] torch==2.8.0
+[pip3] torchvision==0.23.0
+[conda] Could not collect
+        Pillow (11.3.0)
+
+Loading trainer: TAP
+Loading dataset: OxfordPets
+Reading split from /Users/kataumeshreddy/TAP/data/oxford_pets/split_zhou_OxfordPets.json
+Loading preprocessed few-shot data from /Users/kataumeshreddy/TAP/data/oxford_pets/split_fewshot/shot_16-seed_1.pkl
+SUBSAMPLE BASE CLASSES!
+Building transform_train
++ random resized crop (size=(224, 224), scale=(0.08, 1.0))
++ random flip
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+Building transform_test
++ resize the smaller edge to 224
++ 224x224 center crop
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+---------  ----------
+Dataset    OxfordPets
+# classes  19
+# train_x  304
+# val      76
+# test     1,881
+---------  ----------
+Loading CLIP (backbone: ViT-B/16)
+Building custom CLIP for TAP
+Initial context: "a photo of a"
+Number of context words (tokens): 4
+
+Example description for class abyssinian: "{'Fur Pattern': ['Abyssinian, which has a ticked coat pattern with bands of color on each hair, giving a blended appearance.', 'Abyssinian, which has a ruddy brown coat with ticking.', 'Abyssinian, which has a cinnamon Fur Pattern, lighter than ruddy.', 'Abyssinian, which has a blue ticked pattern.', 'Abyssinian, which has a fawn ticked pattern.'], 'Ear Pattern': ['Abyssinian, which has large, alert ears that are wide at the base.', 'Abyssinian, which has ears with minimal furnishing on the inside.', 'Abyssinian, which has ears taper smoothly to a pointed tip.', 'Abyssinian, which has slight tufts at the ear tips.'], 'Eye Pattern': ['Abyssinian, which has almond-shaped and green eyes.', 'Abyssinian, which has copper-colored eyes.', 'Abyssinian, which has gold eyes.', 'Abyssinian, which has dark eyeliner appearance with a light area surrounding the eyes.'], 'Tail Shape': ['Abyssinian, which has a long, thin tail that tapers to a point.', 'Abbyssinian, which has a tail that is thick at the base and narrows along its length.'], 'Leg Shape': ['Abyssinian, which has slender, long legs.', 'Abyssinian. which has hind legs slightly longer than the front, giving a poised stance.']}"
+
+train vision
+Turning off gradients in both the image and the text encoder, as well as the textual prompts
+Loading evaluator: Classification
+Loading weights to vision_prompt_learner from "output/pets_run_651/vision_prompt_learner/model.pth.tar-60" (epoch = 60)
+Loading weights to text_prompt_learner from "output/pets_run_651/text_prompt_learner/model.pth.tar-60" (epoch = 60)
+Evaluate on the *test* set
+  0%|          | 0/19 [00:00<?, ?it/s]/Users/kataumeshreddy/TAP/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/kataumeshreddy/TAP/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/kataumeshreddy/TAP/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/kataumeshreddy/TAP/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/kataumeshreddy/TAP/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/kataumeshreddy/TAP/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/kataumeshreddy/TAP/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/kataumeshreddy/TAP/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+  5%|▌         | 1/19 [00:28<08:30, 28.34s/it] 11%|█         | 2/19 [00:37<04:45, 16.79s/it] 16%|█▌        | 3/19 [00:45<03:29, 13.11s/it] 21%|██        | 4/19 [00:54<02:50, 11.37s/it] 26%|██▋       | 5/19 [01:03<02:25, 10.42s/it] 32%|███▏      | 6/19 [01:11<02:07,  9.84s/it] 37%|███▋      | 7/19 [01:20<01:53,  9.47s/it] 42%|████▏     | 8/19 [01:29<01:41,  9.23s/it] 47%|████▋     | 9/19 [01:38<01:30,  9.06s/it] 53%|█████▎    | 10/19 [01:46<01:20,  8.95s/it] 58%|█████▊    | 11/19 [01:55<01:11,  8.88s/it] 63%|██████▎   | 12/19 [02:04<01:01,  8.82s/it] 68%|██████▊   | 13/19 [02:12<00:52,  8.78s/it] 74%|███████▎  | 14/19 [02:21<00:43,  8.76s/it] 79%|███████▉  | 15/19 [02:30<00:34,  8.74s/it] 84%|████████▍ | 16/19 [02:38<00:26,  8.73s/it] 89%|████████▉ | 17/19 [02:47<00:17,  8.72s/it] 95%|█████████▍| 18/19 [02:56<00:08,  8.71s/it]100%|██████████| 19/19 [03:04<00:00,  8.42s/it]100%|██████████| 19/19 [03:44<00:00, 11.79s/it]
+=> result
+* total: 1,881
+* correct: 1,803
+* accuracy: 95.9%
+* error: 4.1%
+* macro_f1: 95.8%
+=> per-class result
+* class: 0 (abyssinian)	total: 98	correct: 85	acc: 86.7%
+* class: 1 (american_bulldog)	total: 100	correct: 95	acc: 95.0%
+* class: 2 (american_pit_bull_terrier)	total: 100	correct: 86	acc: 86.0%
+* class: 3 (basset_hound)	total: 100	correct: 96	acc: 96.0%
+* class: 4 (beagle)	total: 100	correct: 94	acc: 94.0%
+* class: 5 (bengal)	total: 100	correct: 97	acc: 97.0%
+* class: 6 (birman)	total: 100	correct: 99	acc: 99.0%
+* class: 7 (bombay)	total: 88	correct: 87	acc: 98.9%
+* class: 8 (boxer)	total: 99	correct: 93	acc: 93.9%
+* class: 9 (british_shorthair)	total: 100	correct: 98	acc: 98.0%
+* class: 10 (chihuahua)	total: 100	correct: 100	acc: 100.0%
+* class: 11 (egyptian_mau)	total: 97	correct: 81	acc: 83.5%
+* class: 12 (english_cocker_spaniel)	total: 100	correct: 98	acc: 98.0%
+* class: 13 (english_setter)	total: 100	correct: 98	acc: 98.0%
+* class: 14 (german_shorthaired)	total: 100	correct: 100	acc: 100.0%
+* class: 15 (great_pyrenees)	total: 100	correct: 99	acc: 99.0%
+* class: 16 (havanese)	total: 100	correct: 100	acc: 100.0%
+* class: 17 (japanese_chin)	total: 100	correct: 99	acc: 99.0%
+* class: 18 (keeshond)	total: 99	correct: 98	acc: 99.0%
+* average: 95.8%

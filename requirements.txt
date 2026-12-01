@@ -1,0 +1,13 @@
+# Part 1 (training-free pipeline) — runs on CPU, CUDA or Apple MPS
+torch>=2.0
+torchvision
+numpy
+pandas
+scikit-learn
+pillow
+open_clip_torch         # CLIP ViT-B/32 for Part 1
+transformers            # facebook/dinov2-base for the Machine 3 tie-breaker
+tqdm
+
+# Part 2 additionally requires the TAP + Dassl.pytorch repositories.
+# See part2/README.md — they are cloned, not bundled (third-party code).
